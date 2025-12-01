@@ -6,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllers();
 
+// Get connection string from environment (Render)
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
 // DbContext ук PostgreSQL
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql("Host=db.cpkbrmjiomjgdnnotbnb.supabase.co;Port=5432;Database=postgres;Username=postgres;Password=@@@R19ec27@@@;SSL Mode=Require;Trust Server Certificate=true;"));
